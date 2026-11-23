@@ -40,6 +40,7 @@ No router VM, new inter-VLAN firewall, or general routed VLAN segmentation is de
 | 2 | HP EliteDesk 800 G5 Mini | Operator-reported final placement on 2026-10-06; HP command check verified 1,000 Mb/s before and after a controlled reboot |
 | 3 | Acer Nitro 5 AN515-54 | Inferred from the prior port map and final four-device report; current cable trace unverified |
 | 4 | Raspberry Pi 5 | Earlier report; current cable trace unverified |
-| 5–8 | `UNKNOWN` | Previously reported empty; current state unverified |
+| 5 | UGREEN NASync DXP2800, tentative | Operator thinks it is here as of 2026-11-23; cable trace unconfirmed and connection may move |
+| 6–8 | `UNKNOWN` | Previously reported empty; current state unverified |
 
 The operator-reported HP cable path includes a blue six-inch Mnlnbuao slim Cat6A patch cable, a patch-panel coupler, and a black five-foot Jadaol Cat6 cable. Reseating the black cable at the coupler restored gigabit negotiation during the 2026-10-06 tests. The switch is an 8-port managed model. Present VLAN/PVID membership, firmware/hardware revision, management placement, other link speeds, and PoE use are `UNKNOWN`. A switch alone does not provide VLAN gateways or inter-VLAN firewall policy. Verify the cable trace and configuration before using its capabilities in the [network-segmentation plan](../plans/segment-homelab-network.md). The [dated port-change and coupler tests](../history/network-discovery.md#2026-10-06--patch-coupler-seating-diagnosis) preserve the diagnostic sequence.

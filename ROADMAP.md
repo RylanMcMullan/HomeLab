@@ -48,8 +48,9 @@ This is a progress checklist, not an instruction manual. Each plan title links t
 
 ### [Establish NAS Storage](docs/plans/establish-nas-storage.md)
 
-- [x] Select and purchase the NAS enclosure and initial SSD/HDD (reported 2026-10-02); verify the hardware after delivery. [Purchased hardware](docs/plans/establish-nas-storage.md#purchased-hardware--reported-2026-10-02)
-- [ ] Deploy protected storage and separate application/management access as supported by the chosen platform.
+- [x] Select and purchase the NAS enclosure and initial SSD/HDD (reported 2026-10-02); installation reported 2026-11-23, with on-device checks pending. [NAS installation history](docs/history/nas-installation.md)
+- [ ] Verify installed hardware and UGOS Pro; establish SSD/HDD pools, scoped shares, and separate application/management access as supported by the platform.
+- [ ] Preserve selected Acer files in the HDD migration share, verify the copy, and retain an independent copy before wiping the laptop.
 - [ ] Establish an independent backup copy and verify a representative restore.
 
 ### [Deploy Jellyfin](docs/plans/deploy-jellyfin.md)

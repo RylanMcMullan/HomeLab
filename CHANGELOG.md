@@ -4,6 +4,13 @@ This changelog records significant infrastructure changes only. Documentation-on
 
 ## Unreleased
 
+### 2026-11-23 — NAS hardware installed (reported)
+
+- What changed: the UGREEN NASync DXP2800 L1 refurbished enclosure was reported installed with a Seagate IronWolf `ST4000VN006` 4 TB HDD and Patriot P300 `P300P512GM28` 512 GB M.2 SSD.
+- Scope / affected systems: NAS hardware in the HomeLab; switch port 5 is tentative. Storage pools, shares, services, and backups are not verified.
+- Verification: operator report only; on-device hardware and storage checks remain pending.
+- Documentation: [NAS installation history](docs/history/nas-installation.md), [host record](docs/hosts/ugreen-nasync-dxp2800.md), and [storage plan](docs/plans/establish-nas-storage.md).
+
 ### 2026-10-07 — Portfolio VM attempt removed
 
 - What changed: removed the unsuccessful portfolio installation guest, its virtual disk and installer ISO, and all temporary bridge, forwarding, NAT, nftables, rollback-unit, and staging-file changes from the HP Proxmox host.

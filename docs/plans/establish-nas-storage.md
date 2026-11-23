@@ -1,12 +1,41 @@
 # Establish NAS Storage
 
-**Status:** Hardware purchased but not set up (reported 2026-10-02); delivery is `UNKNOWN`, and no dedicated network storage is deployed.
+**Status:** UGREEN NASync DXP2800 and both drives reported installed 2026-11-23. On-device drive recognition/health, UGOS Pro version, pools, shares, services, and backups remain `UNKNOWN` or incomplete; configured network storage has not been verified. [Installation history](../history/nas-installation.md).
 
 **Related plans:** [Deploy Jellyfin](deploy-jellyfin.md), [Deploy Nextcloud](deploy-nextcloud.md), and [Deploy Bitwarden](deploy-bitwarden.md) depend on the storage and recovery decision. [Segment HomeLab Network](segment-homelab-network.md) governs any NAS network placement.
+
+## Initial organization to implement — 2026-11-23
+
+This is the proposed UGOS Pro layout, not an existing directory listing. The [current host record](../hosts/ugreen-nasync-dxp2800.md) contains installed hardware. Use two **separate Basic pools and Btrfs volumes**, one on the SSD for active NAS applications/VMs and one on the HDD for large files and backup archives. Do not assign the SSD as an HDD cache or combine the two disks in a pool. Use one volume per pool initially, rather than fixed-size volumes per service; create separate **shared folders** where access and backup policies differ, and ordinary subfolders within them. The single HDD and SSD currently have no confirmed redundant copy.
+
+| Pool / volume | Proposed shared folder | Purpose and layout |
+| --- | --- | --- |
+| SSD application volume | `app-data` | Private, NAS-local persistent data in `app-data/<service>/` (configuration, database, metadata); one Compose project and scoped mounts per service. Create a service subfolder only when deploying it. Do not expose this whole folder by SMB/NFS. |
+| SSD application volume | VM storage managed by UGOS Pro | Keep light VM disks on the SSD using the VM app's supported storage selection. This is an application location, not a user-facing shared folder. Verify the path and backup/export method on the installed version. |
+| HDD data volume | `imports` | One-time or pending-review source copies. First destination: `imports/acer-nitro-5/pre-linux/<copy-date>/system-drive/` and `secondary-drive/`, preserving source-relative paths. This is a **migration copy**, not a general service backup; retain it until reviewed and separately protected. |
+| HDD data volume | `backups` | Versioned, source-specific archives under `backups/proxmox/`, `backups/minecraft/`, `backups/nas-apps/<service>/`, and later `backups/acer/`. Give each writer access only to its own target; if UGOS permissions cannot reliably enforce that at subfolder level, create separate shared folders such as `proxmox-backups` and `minecraft-backups` instead. Do not use a single all-service writable account. |
+| HDD data volume | `media` | Original Jellyfin media under `media/movies/`, `tv/`, and other libraries as needed. Mount read-only into Jellyfin; upload with a separate owner account. |
+| HDD data volume | `nextcloud-data` | Reserved for Nextcloud-managed user files when that application is deployed. No direct writable SMB/NFS access to the same files. |
+| HDD data volume | `archive` | Reviewed long-term personal/lab material under `archive/personal/` or `archive/lab/` after sorting imports. Avoid duplicate permanent copies when moving items from `imports`. |
+| HDD data volume | `ai-data` | Optional large datasets/model archives; keep active Acer model files local if measurements show that is preferable. |
+
+These names are illustrative and should be recorded as configured after operator setup. Service names belong inside `app-data` and `backups`, while separate top-level shares are warranted for different access boundaries (for example Nextcloud's data and Jellyfin's library). Do not create every future folder now: the initial useful set is `imports` for the Acer copy, plus `app-data` and `backups` when the first NAS workload/backup job is ready. Avoid placing live databases or active VM disks in `backups` or `imports`. Keep secrets and unencrypted vault exports out of general shares.
+
+### Operator setup and Acer preservation sequence
+
+1. In UGOS Pro **Storage**, confirm the exact installed drives and health, then create a Basic pool and Btrfs volume on each disk. UGREEN says pool creation formats selected drives; verify the selected drive each time. Set storage health/capacity alerts, and record the actual firmware, filesystem, capacity, and pool names privately and in sanitized current records. [UGREEN storage guide](https://support.ugnas.com/detail/article/en-US/313).
+2. In **Files > Shared Folder > + > Create shared folder**, select the **HDD volume** and create `imports`. Set access for a nonadministrator upload account and deny unrelated users; keep NAS management and file sharing private. Create the Acer subfolders shown above in `imports`, dated by the actual copy date. Share names and paths are examples; verify the UI on the installed firmware. [UGREEN shared-folder guide](https://support.ugnas.com/detail/article/en-US/139).
+3. From the Acer, inventory both source drives and copy selected personal files to the matching `system-drive` and `secondary-drive` trees. Preserve original paths and an inventory of what was included/excluded in the approved private reference location. Review OneDrive placeholders, application exports, browser data, repositories, VM images, and encryption/recovery information as described in [Convert Acer to AI Node](convert-acer-to-ai-node.md). Do not publish personal filenames or raw manifests here.
+4. Compare file counts and sizes, compute hashes for important files or a manifest where practical, and open representative files **from the NAS copy**. Keep a second independent copy of irreplaceable content (for example an offline external disk) and test retrieval from it before wiping either Acer drive. A NAS snapshot or a second folder on the same single HDD does not provide that independence. Record the verified date, copy scope, and remaining exceptions privately; only then advance the Acer conversion gate.
+5. Later, create SSD `app-data` and HDD service shares as each workload is deployed. Give each service only its own read/write scope, add application-consistent backups and an off-NAS copy, then perform a representative restore before depending on the service. Export UGOS configuration to an external location and keep Compose/VM definitions and recovery instructions outside the NAS as well. [UGREEN configuration backup](https://support.ugnas.com/detail/article/en-US/464).
+
+Storage creation, access changes, and the Acer wipe are operator-run under the [human/agent boundary](../reference/human-agent-operating-boundary.md). A failed or incomplete copy leaves the Acer untouched; correct the source/destination or repeat the copy, then reverify. If a new pool or share was created on the wrong disk, stop before uploading data and review the layout rather than reformatting a populated disk.
 
 ## Purchased hardware — reported 2026-10-02
 
 Purchase of all three items below was reported on 2026-10-02, but not independently verified. Delivery, physical labels, serials, health, firmware, installation, storage-pool creation, and operation remain unverified. Exact paid totals, promotions, order IDs, and delivery dates are `UNKNOWN`; keep receipts and identifiers outside this public repository.
+
+This paragraph records the 2026-10-02 purchase-time evidence. The later [2026-11-23 installation report](../history/nas-installation.md) confirms installation by operator report; health and storage configuration still require checks.
 
 | Item | Confirmed ordered model | Intended role |
 | --- | --- | --- |
@@ -16,7 +45,9 @@ Purchase of all three items below was reported on 2026-10-02, but not independen
 
 Do not infer an installed configuration or backup protection from the order. During acceptance, confirm the exact labels and interfaces, verify the NAS recognizes each disk, inspect SSD/HDD health and firmware, and complete the L1 enclosure checks below within the applicable return windows. UGREEN compatibility-list status for the exact Patriot SSD remains `UNKNOWN` until checked or tested.
 
-## Candidate review — 2026-10-01
+## Candidate review — 2026-10-01 (historical planning context)
+
+The following dated comparison preserves pre-purchase reasoning. Its candidate, pricing, stock, delivery, and not-deployed statements describe that date; use the [current host record](../hosts/ugreen-nasync-dxp2800.md) and the [initial organization](#initial-organization-to-implement--2026-11-23) for present status and next steps.
 
 The intended purchase is a diskless NAS enclosure near or under $300, with the operator's current target under $500 for the initial enclosure, SSD, and HDD together. The proposed initial layout is one M.2 NVMe SSD for application/VM storage and one 4 TB or larger NAS-rated CMR HDD as a Basic bulk-data pool. A second compatible HDD would later convert that pool to RAID 1 after an independent backup and restore check. Do not combine the SSD and HDD in one RAID pool or use RAID 0 for data that needs protection. **500/512 GB NVMe is the prudent initial SSD target** for the proposed Jellyfin and Nextcloud services, particularly if Nextcloud AIO runs in a NAS VM. **256 GB is a budget-constrained workable minimum**, conditional on keeping bulk data, backups, and media on the HDD; limiting VM disks, transcodes, images/logs, previews, and snapshots; and monitoring free space. These are planning estimates, not measured requirements. A second 500 GB SSD could later provide a separate volume, or approximately 500 GB usable in a RAID 1 mirror if UGOS permits conversion on the installed firmware; two 500 GB SSDs provide 1 TB raw, not 1 TB additional capacity. Do not assume a seamless Basic-to-RAID-0 capacity expansion. Reassess after placement and retention decisions. [UGREEN confirms](https://ai.ugreen.com/blogs/how-to/mix-ssds-hdds-nas-setup) that the DXP2800 M.2 slots can form a separate SSD pool rather than only a cache; check the exact drive models against its [compatibility list](https://ai.ugreen.com/pages/compatibility).
 
@@ -96,7 +127,7 @@ Planned consumers include:
 - [Deploy Bitwarden](deploy-bitwarden.md): possible NAS-hosted application plus encrypted backups and tested recovery artifacts, not an unprotected vault export.
 - Proxmox guests: backups with defined retention and restore tests.
 
-Until the NAS is deployed, available Raspberry Pi USB-SSD capacity is a proposed interim Minecraft backup destination. Confirm free capacity, backup consistency, retention, and a restore. A copy on the same SSD is useful for rollback but does not survive SSD failure. The NAS is a candidate for service applications, data, and local backups, subject to separate permissions and capacity planning. Keep another independent or off-site recovery copy for critical data; a single NAS failure must not erase both primary data and every backup. See the [segmentation decision](../decisions/0003-segmented-services-and-remote-access.md) for the optional storage VLAN and restricted cross-VLAN data/backup paths.
+Until NAS shares and backup jobs are verified, available Raspberry Pi USB-SSD capacity remains a proposed interim Minecraft backup destination. Confirm free capacity, backup consistency, retention, and a restore. A copy on the same SSD is useful for rollback but does not survive SSD failure. The installed NAS is a candidate for service applications, data, and local backups, subject to separate permissions and capacity planning. Keep another independent or off-site recovery copy for critical data; a single NAS failure must not erase both primary data and every backup. See the [segmentation decision](../decisions/0003-segmented-services-and-remote-access.md) for the optional storage VLAN and restricted cross-VLAN data/backup paths.
 
 **2026-10-02 storage intent:** The [Acer Nitro 5 AN515-54](../hosts/acer-nitro-5.md)'s 1 TB-class Toshiba `MQ04ABF100` will remain installed as planned bulk AI model/data storage after Linux installation. It is no longer a proposed backup disk for the NAS. Before wiping either Acer drive, copy selected directories to dedicated NAS storage and verify the copy using the [AI-node file-preservation procedure](convert-acer-to-ai-node.md). Keep an independent copy of irreplaceable data before the NAS becomes its sole home. The initial NAS has one planned 4 TB HDD and no RAID redundancy; its own independent backup destination and retention remain `TODO`. When a second 4 TB drive is obtained, retain an independent backup before converting the original Basic pool to RAID 1; a mirror does not replace backup. [UGREEN requires an unused healthy drive and formats the added drive during Basic-to-RAID-1 conversion](https://support.ugnas.com/detail/article/en-US/392). No copy, wipe, backup task, or RAID change is deployed.
 
@@ -108,7 +139,7 @@ Use the [current device specifications](../hosts/README.md), [network component 
 
 ## Decisions still required
 
-- Hardware platform and initial drive count/type/capacity are selected above; receipt and on-device compatibility remain unverified. Filesystem, redundancy, and expansion configuration are `TODO`.
+- Hardware platform and initial drive count/type/capacity are reported installed; on-device compatibility and health remain unverified. Filesystem, redundancy, and expansion configuration are `TODO`.
 - Network protocol, link speed, permissions, encryption, monitoring, and power-protection requirements: `UNKNOWN`.
 - NAS application/VM runtime behavior, per-workload VLAN capability, private management rules, and resource isolation: `UNKNOWN` until tested on the selected firmware. A shared NAS VLAN is the current design candidate.
 - Backup destination, off-device/off-site copy, retention, recovery objectives, and restore-test schedule: `UNKNOWN`.
