@@ -4,6 +4,8 @@
 
 **Dependency:** Complete initial room-device tests under [Onboard Home Assistant](onboard-home-assistant.md). Related: [Harden Minecraft Server](harden-minecraft-server.md) for any later Pi game-VLAN move; [Establish NAS Storage](establish-nas-storage.md) for NAS placement.
 
+**Alternative under evaluation (reported 2026-11-27):** After the Acer installation and separate hardware purchases, the operator may evaluate an additional Raspberry Pi as a router/firewall and independent management host, with the Archer serving as a wireless access point. The router VM remains the accepted target in [decision 0003](../decisions/0003-segmented-services-and-remote-access.md); no route, firewall, DHCP, VLAN, or access-point migration is approved or deployed by this proposal. Compare available network interfaces, measured throughput, VLAN support, startup dependencies, UPS shutdown behavior, and a local rollback path before selecting a design. See [Establish Remote Recovery](establish-remote-recovery.md) for the proposed Pi's recovery, VPN, UPS, and KVM roles.
+
 ## Proposed segments
 
 | Working VLAN ID | Role | Intended members | Gateway and exposure |

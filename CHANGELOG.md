@@ -4,6 +4,13 @@ This changelog records significant infrastructure changes only. Documentation-on
 
 ## Unreleased
 
+### 2026-11-28 — Acer Xubuntu installation (reported)
+
+- What changed: Xubuntu installation on the Acer Nitro 5 SSD was reported successful.
+- Scope / affected systems: Acer local operating system and private administration. Direct Tailscale access and temporary physical-desktop control were later reported working; persistent screen access, post-install disk layout, and hardware checks remain unverified. No AI service is deployed.
+- Verification: operator report, Tailscale status output, and reported successful TigerVNC/`x11vnc` session; earlier installer review and failed-attempt evidence are retained in the [installation history](docs/history/acer-linux-installation.md).
+- Documentation: [Acer host](docs/hosts/acer-nitro-5.md), [current state](CURRENT_STATE.md), and [conversion plan](docs/plans/convert-acer-to-ai-node.md).
+
 ### 2026-11-23 — NAS hardware installed (reported)
 
 - What changed: the UGREEN NASync DXP2800 L1 refurbished enclosure was reported installed with a Seagate IronWolf `ST4000VN006` 4 TB HDD and Patriot P300 `P300P512GM28` 512 GB M.2 SSD.

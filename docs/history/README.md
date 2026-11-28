@@ -12,6 +12,7 @@ Individual problems have a concise [incident history index](incidents/README.md)
 | HP/Proxmox baseline observations | [Proxmox baseline](proxmox-baseline.md) |
 | Portfolio VM installation and rollback | [Portfolio VM installation attempt](portfolio-vm-installation-attempt.md) |
 | Acer pre-install observations | [Acer pre-install](acer-preinstall.md) |
+| Acer Linux installation | [Acer Linux installation](acer-linux-installation.md) |
 | NAS hardware installation | [NAS installation](nas-installation.md) |
 
 Do not replace a dated fact with a later state. Add a new dated entry and update the current record. Propose a correction to historical factual content before changing it.

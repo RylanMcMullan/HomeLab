@@ -17,6 +17,8 @@
 
 **2026-10-06 recovery update:** [Decision 0005](0005-independent-management-recovery.md) supersedes the Uptime Kuma placement described below: the primary outage observer and a remote management path will be placed on a device independent of the HP after sizing and security checks. Homepage may remain in Lab on the HP. Health-check rules must follow the independent observer's actual segment. The router VM must not become the only path to recover Proxmox.
 
+**2026-11-28 Acer access update:** The operator's target is a wired Acer Lab node without permanent direct Tailscale enrollment. External tailnet clients should reach its approved management endpoints through a subnet router after route, access-policy, host-firewall, and recovery tests. The Acer currently has direct Tailscale enrollment from a temporary remote-screen test; removal is planned, not completed. Until an independent subnet-router/recovery path is deployed, the HP-hosted router remains a dependency for remote Acer access. This updates the Acer target without changing the earlier dated deployment reports or the broader segmentation design.
+
 ## Context
 
 The intended design lets Home Assistant discover Wi-Fi IoT devices, separates Lab administration from public applications, uses the managed switch and Proxmox for VLAN experience, and permits selected applications from a phone or laptop without requiring Tailscale. The TP-Link Archer BE3500 provides a single HomeLab LAN and Wi-Fi network; general-purpose routed LAN VLANs have not been verified on it. The TL-SG108PE can carry 802.1Q VLANs, but does not provide their gateways or firewall policy.

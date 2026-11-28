@@ -11,7 +11,7 @@ Plan filenames are stable. Each plan states its status and records related plans
 | [Harden Minecraft Server](harden-minecraft-server.md) | Planned | Follows initial network baseline |
 | [Deploy Management Services](deploy-management-services.md) | Planned | Depends on Lab access and Minecraft inventory |
 | [Establish NAS Storage](establish-nas-storage.md) | Planned | Parent dependency for storage-backed services |
-| [Convert Acer to AI Node](convert-acer-to-ai-node.md) | Deferred | Depends on preservation of selected files |
+| [Convert Acer to AI Node](convert-acer-to-ai-node.md) | Active implementation | Xubuntu installed; RAM, hardware, uptime, and AI validation remain |
 | [Deploy Jellyfin](deploy-jellyfin.md) | Planned | Depends on NAS/storage decision |
 | [Deploy Nextcloud](deploy-nextcloud.md) | Planned | Depends on NAS/storage and remote access |
 | [Deploy Bitwarden](deploy-bitwarden.md) | Planned | Depends on NAS/storage and tested recovery |

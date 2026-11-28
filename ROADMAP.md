@@ -4,6 +4,17 @@ This is a progress checklist, not an instruction manual. Each plan title links t
 
 ## Active
 
+### [Convert Acer to AI Node](docs/plans/convert-acer-to-ai-node.md)
+
+- [x] Inventory Acer hardware and the pre-install Windows baseline. [Acer history](docs/history/acer-preinstall.md)
+- [ ] Review what was preserved from both former Windows drives, especially browser and email data; NAS retrieval and an independent-copy retrieval were reported passed on 2026-11-27, but full coverage was not confirmed before installation.
+- [x] Install Xubuntu on the Acer SSD (reported successful 2026-11-28). [Installation history](docs/history/acer-linux-installation.md)
+- [ ] Verify the installed release and disk layout; update and harden Xubuntu, then validate local desktop, Minecraft Java, storage, and NVIDIA driver behavior.
+- [x] Test private control of the Acer's physical desktop from the personal laptop through Tailscale (reported 2026-11-28). [Installation history](docs/history/acer-linux-installation.md)
+- [ ] Establish persistent remote access to the Acer through an approved Lab subnet route and verify reboot, screen lock, and power recovery; then remove its temporary direct tailnet membership. Validate AC-only operation and cooling after the planned battery removal.
+- [ ] Confirm the memory module before purchase and upgrade to at least 16 GB for the first AI implementation phase.
+- [ ] After the planned RAM upgrade, deploy and benchmark the local AI runtime, private interface, thermals, and concurrent use before accepting continuous operation.
+
 ### [Onboard Home Assistant](docs/plans/onboard-home-assistant.md)
 
 - [x] Deploy Home Assistant OS on Proxmox VE. [Deployment history](docs/history/home-assistant.md)
@@ -19,6 +30,7 @@ This is a progress checklist, not an instruction manual. Each plan title links t
 - [ ] Verify an independent observer and private management path that remain reachable when the HP is off.
 - [ ] Test a supported HP power-on path and document a last-resort power-cycle option, if needed.
 - [ ] Verify alerts, route failure behavior, and recovery without relying on the HP-hosted router or Tailscale LXC alone.
+- [ ] Evaluate an additional Raspberry Pi for UPS-coordinated shutdown, ordered remote startup, and private KVM access after the Acer installation; purchase and deployment remain pending.
 
 ### [Segment HomeLab Network](docs/plans/segment-homelab-network.md)
 
@@ -92,13 +104,6 @@ This is a progress checklist, not an instruction manual. Each plan title links t
 - [ ] Deploy a scoped private research VM after target, network, logging, and stop controls are approved.
 
 ## Deferred — unscheduled
-
-### [Convert Acer to AI Node](docs/plans/convert-acer-to-ai-node.md)
-
-- [x] Inventory Acer hardware and the pre-install Windows baseline. [Acer history](docs/history/acer-preinstall.md)
-- [ ] Preserve and open the selected files required before erasing either drive.
-- [ ] Install and harden Linux, local AI runtime, private administration, and a tested web interface.
-- [ ] Benchmark model fit, thermals, memory, and concurrent use before accepting continuous operation.
 
 ### [Evaluate Optional Home Assistant Devices](docs/plans/evaluate-optional-home-assistant-devices.md)
 
