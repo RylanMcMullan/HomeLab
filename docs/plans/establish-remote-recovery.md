@@ -1,6 +1,6 @@
 # Establish Remote Recovery
 
-**Status:** Planned. The HP's Tailscale LXC now has automatic start configured, but independent monitoring and remote power control are not deployed. See the [2026-10-06 incident](../history/incidents/2026-10-06-hp-ethernet-link.md).
+**Status:** Planned. The HP's Tailscale LXC now has automatic start configured, but independent monitoring and remote power control are not deployed. See the [2026-10-06 incident](../history/incidents/2026-10-06-hp-ethernet-link.md). (Updated commit)
 
 **Purpose:** Detect whether the HP, its guests, the LAN path, or the public website is failing, and provide a recovery route when the rack is inaccessible. This is separate from service navigation in [Deploy Management Services](deploy-management-services.md).
 
