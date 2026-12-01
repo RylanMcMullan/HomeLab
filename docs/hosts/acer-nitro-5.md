@@ -8,7 +8,7 @@
 | --- | --- |
 | CPU | Intel Core i5-9300H; 4 cores, 8 logical processors (command-verified) |
 | GPU | NVIDIA GeForce GTX 1650, 4 GiB VRAM, CUDA compute capability 7.5; Intel UHD Graphics 630 also present |
-| Memory | One 8 GiB SK Hynix DDR4-2667 module; two slots; firmware-reported 32 GiB maximum |
+| Memory | One 8 GiB SK hynix `HMA81GS6JJR8N-VK` DDR4-2666, 1Rx8, PC4-2666V SO-DIMM; second slot visibly empty in the operator photo supplied on 2026-11-30; firmware-reported 32 GiB maximum (2026-09-14) |
 | SSD | Kingston `RBUSNS8154P3128GJ1`, 128 GB-class, 119.24 GiB reported |
 | HDD | Toshiba `MQ04ABF100`, 1 TB-class, 931.51 GiB reported |
 | Networking | Intel Wireless-AC 9560 160 MHz and Realtek Gaming GbE; wired link negotiated 1 Gbps at collection |
