@@ -30,7 +30,7 @@ This is a progress checklist, not an instruction manual. Each plan title links t
 - [ ] Verify an independent observer and private management path that remain reachable when the HP is off.
 - [ ] Test a supported HP power-on path and document a last-resort power-cycle option, if needed.
 - [ ] Verify alerts, route failure behavior, and recovery without relying on the HP-hosted router or Tailscale LXC alone.
-- [ ] Evaluate an additional Raspberry Pi for UPS-coordinated shutdown, ordered remote startup, and private KVM access after the Acer installation; purchase and deployment remain pending.
+- [ ] Measure whole-lab power draw and validate NAS-led UPS monitoring, coordinated shutdown, and ordered remote startup; keep the spare Raspberry Pi 4B as a fallback controller and a separate private KVM candidate. UPS selection and deployment remain pending.
 
 ### [Segment HomeLab Network](docs/plans/segment-homelab-network.md)
 
