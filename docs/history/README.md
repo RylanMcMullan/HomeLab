@@ -14,5 +14,6 @@ Individual problems have a concise [incident history index](incidents/README.md)
 | Acer pre-install observations | [Acer pre-install](acer-preinstall.md) |
 | Acer Linux installation | [Acer Linux installation](acer-linux-installation.md) |
 | NAS hardware installation | [NAS installation](nas-installation.md) |
+| UPS sizing, candidates, and selection | [UPS evaluation](ups-evaluation.md) |
 
 Do not replace a dated fact with a later state. Add a new dated entry and update the current record. Propose a correction to historical factual content before changing it.

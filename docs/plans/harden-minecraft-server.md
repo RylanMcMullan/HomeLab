@@ -4,6 +4,8 @@
 
 **Related plans:** [Segment HomeLab Network](segment-homelab-network.md) may affect the Raspberry Pi's placement; [Deploy Management Services](deploy-management-services.md) may later link to or monitor a private web panel; [Establish NAS Storage](establish-nas-storage.md) provides a later backup target.
 
+Verify the world save, service stop, and startup behavior for the [UPS outage drill](configure-ups-protection.md#configure-and-validate-orderly-shutdown) before enabling automatic Pi shutdown.
+
 ## Inventory before changes
 
 Collect privately from the Raspberry Pi and service configuration; publish only sanitized findings. This precedes tuning, panel migration, or a game-VLAN decision.

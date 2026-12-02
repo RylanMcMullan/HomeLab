@@ -23,6 +23,12 @@ This is a progress checklist, not an instruction manual. Each plan title links t
 - [ ] Integrate one Govee plug and one Feit bulb through their verified paths, then extend only successful methods to the remaining selected room devices.
 - [ ] Harden Home Assistant authentication, recovery, and approved remote access.
 
+### [Configure UPS Protection](docs/plans/configure-ups-protection.md)
+
+- [ ] Verify the selected APC BVK950M2 fit, backed feed, measured worst-case load, and battery transfer.
+- [ ] Verify native NAS USB/NUT support and configure orderly host shutdown within three minutes with reserve.
+- [ ] Verify utility-return startup for each host and the network path. Add Home Assistant alerts after the NUT feed works.
+
 ## Planned — next sequence
 
 ### [Establish Remote Recovery](docs/plans/establish-remote-recovery.md)
@@ -30,7 +36,6 @@ This is a progress checklist, not an instruction manual. Each plan title links t
 - [ ] Verify an independent observer and private management path that remain reachable when the HP is off.
 - [ ] Test a supported HP power-on path and document a last-resort power-cycle option, if needed.
 - [ ] Verify alerts, route failure behavior, and recovery without relying on the HP-hosted router or Tailscale LXC alone.
-- [ ] Measure whole-lab power draw and validate NAS-led UPS monitoring, coordinated shutdown, and ordered remote startup; keep the spare Raspberry Pi 4B as a fallback controller and a separate private KVM candidate. UPS selection and deployment remain pending.
 
 ### [Segment HomeLab Network](docs/plans/segment-homelab-network.md)
 

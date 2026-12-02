@@ -9,6 +9,7 @@ Use this directory for major, durable decisions that affect topology, hosting, e
 - [0003 — Segmented services and remote access](0003-segmented-services-and-remote-access.md) — accepted target design; implementation has not begun.
 - [0004 — Portfolio launch hosting](0004-portfolio-launch-hosting.md) — conditional tunnel-first launch with a Pages fallback; implementation has not begun.
 - [0005 — Independent management recovery](0005-independent-management-recovery.md) — accepted target for monitoring and recovery outside the HP host; implementation is planned.
+- [0006 — NAS-led UPS protection](0006-nas-led-ups-protection.md) — APC BVK950M2 selected for a NAS-led deployment pending acceptance tests.
 
 ## Record format
 

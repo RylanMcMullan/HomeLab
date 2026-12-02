@@ -4,6 +4,8 @@
 
 **Related plans:** [Deploy Jellyfin](deploy-jellyfin.md), [Deploy Nextcloud](deploy-nextcloud.md), and [Deploy Bitwarden](deploy-bitwarden.md) depend on the storage and recovery decision. [Segment HomeLab Network](segment-homelab-network.md) governs any NAS network placement.
 
+[Configure UPS Protection](configure-ups-protection.md) owns the DXP2800's proposed UPS controller role. Verify that storage-dependent hosts stop before the NAS and that their storage is ready before those services resume.
+
 ## Initial organization to implement — 2026-11-23
 
 This is the proposed UGOS Pro layout, not an existing directory listing. The [current host record](../hosts/ugreen-nasync-dxp2800.md) contains installed hardware. Use two **separate Basic pools and Btrfs volumes**, one on the SSD for active NAS applications/VMs and one on the HDD for large files and backup archives. Do not assign the SSD as an HDD cache or combine the two disks in a pool. Use one volume per pool initially, rather than fixed-size volumes per service; create separate **shared folders** where access and backup policies differ, and ordinary subfolders within them. The single HDD and SSD currently have no confirmed redundant copy.

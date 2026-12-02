@@ -22,6 +22,7 @@
 - Cloudflare Tunnel is **not deployed** for the website or any other planned HomeLab application.
 - A portfolio website and dedicated website guest are **not deployed**. No temporary guest bridge or website firewall/NAT policy remains active.
 - The Acer Nitro 5 is **not functioning as the dedicated HomeLab AI server**.
+- Installation of the selected APC Back-UPS BVK950M2 and coordinated outage recovery remain pending. [Configure UPS Protection](docs/plans/configure-ups-protection.md)
 - Configured NAS network storage, the Linux AI service, Jellyfin, Nextcloud, Uptime Kuma, Homepage, the password manager, the Kali research VM, and the malware-analysis lab are **not verified as deployed**.
 
 These are planned efforts, tracked in [ROADMAP.md](ROADMAP.md), rather than current state.

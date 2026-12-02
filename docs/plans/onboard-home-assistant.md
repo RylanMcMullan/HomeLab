@@ -4,6 +4,8 @@
 
 **Related plans:** [Segment HomeLab Network](segment-homelab-network.md) follows the initial room-device tests; [Configure Remote Application Access](configure-remote-application-access.md) owns any future public application route; [Evaluate Optional Home Assistant Devices](evaluate-optional-home-assistant-devices.md) is deferred. Current runtime facts are in [Home Assistant](../services/home-assistant.md). Deployment and discovery evidence are in [Home Assistant history](../history/home-assistant.md) and [device-inventory history](../history/device-inventory.md).
 
+[Configure UPS Protection](configure-ups-protection.md) covers the planned NUT telemetry and alerts in the Home Assistant VM. The NAS and physical host clients own shutdown and recovery.
+
 ## Goal and gates
 
 Verify room-device identity, compatibility, control, state feedback, and recovery one device at a time. Before changing enrollment or installing an integration, reconcile private device-app identifiers with the Archer snapshot, back up Home Assistant, review management exposure on the shared HomeLab LAN, and record a rollback path. No installed USB Wi-Fi/Bluetooth adapter or VM passthrough has been identified or tested. A discovery tile is not proof of a particular device's support.
