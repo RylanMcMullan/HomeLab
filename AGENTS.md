@@ -43,6 +43,14 @@ This repository is the canonical, public documentation source of truth for the H
 - An agent may perform a sensitive configuration change only when the operator explicitly assigns that specific, bounded action. Generic permission to edit repository files or assist with a project is not authorization to change infrastructure.
 - Follow the detailed [human and agent operating boundary](docs/reference/human-agent-operating-boundary.md).
 
+## Acer account and Git workflow
+
+- Use the dedicated non-admin Webster Linux account for unattended, non-administrative work. Do not add it to sudo, use the operator's credentials, or move administrative work into that session.
+- Use the operator's Linux account for attended HomeLab administration only within the specific scope the operator approves. Pause at login, sudo, or other approval prompts. The operator enters credentials directly and may use RustDesk to switch accounts or take over. Coordinate handoffs in chat; do not store credentials there or in either checkout.
+- Keep separate, user-owned clones at `~/Projects/HomeLab` in each account. Verify the active Linux account, checkout, branch, and working-tree status before editing or synchronizing. Do not share a working tree, home-directory permissions, credential helpers, SSH keys, or login tokens between accounts.
+- Each checkout fetches and pulls from GitHub independently. Use fast-forward-only pulls on a clean working tree. If either checkout has uncommitted work or a divergent branch, preserve it and agree on reconciliation before merging, rebasing, stashing, or resetting. Local edits in one checkout are not visible in the other until explicitly transferred or committed and pushed.
+- Before **every commit**, show the operator the exact scope, diff summary, and proposed commit title, and wait for explicit approval for that commit. Approval to edit, test, fetch, or pull is not approval to commit or push. Push only when explicitly authorized for the intended branch and remote; authenticate each account independently if needed.
+
 ## Public repository security
 
 - Never commit passwords, API keys, access tokens, session cookies, recovery codes, SSH private keys, private certificates, Cloudflare tokens, GitHub PATs, cloud-provider credentials, VPN credentials, `.env` files with secrets, or authentication material.
@@ -66,4 +74,4 @@ This repository is the canonical, public documentation source of truth for the H
 3. Run `git status` and review `git diff` (or explain if unavailable).
 4. Check links and confirm no raw/private files were created in the repository; check any external move against the source inventory and file hashes.
 5. Summarize files changed and unresolved assumptions.
-6. Never commit or push unless explicitly instructed to do so.
+6. Wait for explicit approval before each commit and separate authorization before pushing; see [Acer account and Git workflow](#acer-account-and-git-workflow).

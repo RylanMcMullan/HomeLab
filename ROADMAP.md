@@ -12,6 +12,8 @@ This is a progress checklist, not an instruction manual. Each plan title links t
 - [ ] Verify the installed release and disk layout; update and harden Xubuntu, then validate the local desktop, Minecraft Java, storage, and NVIDIA driver behavior. Check that the [touchpad recovery](docs/history/incidents/2026-12-10-acer-touchpad.md) persists after a cold reboot.
 - [x] Test private control of the Acer's physical desktop from the personal laptop through Tailscale (reported 2026-11-28). [Installation history](docs/history/acer-linux-installation.md)
 - [ ] Verify local SSH to the Acer's reported Lab-subnet DHCP address and identify whether RustDesk ID sessions use direct or relayed transport. Test persistence and access through an approved Lab subnet route before removing temporary direct tailnet membership. [RustDesk configuration](docs/services/rustdesk.md)
+- [x] Verify targeted Xfce desktop control in a dedicated non-admin session without RustDesk. [Test record](docs/history/acer-x11-computer-use-evaluation.md)
+- [ ] Verify desktop reconnection after switch, lock, and reboot before relying on unattended operation.
 - [ ] Later: customize RustDesk's running-window and tray icons on Acer Xubuntu after the remote-access recovery path is verified.
 - [ ] Validate cooling and power recovery; defer AC-only conversion. The Acer is reported booted again with the battery installed and one 8 GB module.
 - [ ] Reassess the lower memory slot before another RAM upgrade; either 8 GB module boots in the upper slot, while neither boots in the lower slot (reported 2026-12-09). Retain one 8 GB module for now; the extra module is being returned.
