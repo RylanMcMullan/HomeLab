@@ -32,3 +32,9 @@ The former Windows baseline is preserved in [Acer pre-install history](acer-prei
 - **Operator report:** The internal battery was removed. On the first attempt to start the Acer with AC power, the keyboard light turned on, but the built-in display showed nothing.
 - **Unknown:** Whether the Acer reached firmware setup, booted Xubuntu without video, or completed POST; external display, SSH reachability, fans, bottom-cover seating, and power-reset results have not yet been reported.
 - **Status:** AC-only operation is not validated. No firmware or OS change is inferred from the black screen alone.
+
+## 2026-12-09 — Battery retained and RAM upgrade deferred
+
+- **Operator report:** The original 8 GB RAM module worked, but one memory slot did not work during the attempted upgrade. The laptop remains at 8 GB, and the extra module is being returned. The specific slot, test sequence, and cause of the failure were not provided; the slot has not been independently diagnosed.
+- **Operator report:** The battery is installed again and will remain in the laptop for now. This supersedes the earlier battery-removal state; it does not establish whether the blank display cleared or whether the laptop completed a successful boot.
+- **Plan change:** Further RAM and battery-removal upgrades are deferred. No AI runtime deployment or 24/7 power/cooling validation is inferred.
