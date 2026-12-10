@@ -4,6 +4,12 @@ This changelog records significant infrastructure changes only. Documentation-on
 
 ## Unreleased
 
+### 2026-12-09 — Acer battery removed; AC-only boot unverified (reported)
+
+- What changed: the internal Acer Nitro 5 battery was reported removed for planned desktop-style operation.
+- Scope / affected systems: Acer power configuration. The first AC-only startup lit the keyboard but showed no display; firmware and OS boot status remain `UNKNOWN`.
+- Verification: operator report only. [Dated history](docs/history/acer-linux-installation.md#2026-12-09--battery-removal-and-black-screen) records the symptom and open diagnosis; [Acer host](docs/hosts/acer-nitro-5.md) and [conversion plan](docs/plans/convert-acer-to-ai-node.md) retain the acceptance checks.
+
 ### 2026-11-28 — Acer Xubuntu installation (reported)
 
 - What changed: Xubuntu installation on the Acer Nitro 5 SSD was reported successful.

@@ -26,3 +26,9 @@ The former Windows baseline is preserved in [Acer pre-install history](acer-prei
 - **Operator report:** A TigerVNC viewer on the personal Windows laptop successfully connected to `x11vnc` on the Acer through its Tailscale address and controlled the Acer desktop. The operator ended the temporary `x11vnc` process with Ctrl+C.
 - **Scope:** This proves interactive screen control for that session. Automatic startup, access before graphical login, reconnect after reboot or screen lock, behavior after display-off or AC loss, and sustained availability remain unverified. No persistent remote desktop service was reported configured.
 - **Next hardware phase:** The operator plans to remove the Acer battery, test AC-only 24/7 use and cooling, inspect the installed memory module, and then choose the RAM upgrade before local AI deployment. None of those hardware changes or tests has been reported completed.
+
+## 2026-12-09 — Battery removal and black screen
+
+- **Operator report:** The internal battery was removed. On the first attempt to start the Acer with AC power, the keyboard light turned on, but the built-in display showed nothing.
+- **Unknown:** Whether the Acer reached firmware setup, booted Xubuntu without video, or completed POST; external display, SSH reachability, fans, bottom-cover seating, and power-reset results have not yet been reported.
+- **Status:** AC-only operation is not validated. No firmware or OS change is inferred from the black screen alone.

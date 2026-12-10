@@ -1,6 +1,6 @@
 # Acer Nitro 5 AN515-54
 
-**Status:** Xubuntu installation reported successful on 2026-11-28; installed version and post-install operation are not independently verified. Hardware and security-state values were last collected on 2026-09-14; refresh mutable measurements before making compatibility, storage, or service decisions. This is not the personal workstation used to maintain the repository.
+**Status:** Xubuntu installation reported successful on 2026-11-28. The battery was reported removed on 2026-12-09; the first AC-only startup showed keyboard lighting but no visible display. Whether the firmware or OS booted is `UNKNOWN`. Hardware and security-state values were last collected on 2026-09-14; refresh mutable measurements before making compatibility, storage, or service decisions. This is not the personal workstation used to maintain the repository.
 
 ## Hardware and capabilities
 
@@ -19,6 +19,7 @@ Windows reported both internal disks online and healthy, which was not a SMART/e
 ## Current platform and links
 
 - Operating system: Xubuntu, installation reported successful on 2026-11-28. Xubuntu 26.04 LTS Desktop was the selected installer; exact installed version and successful independent boot remain `UNKNOWN`.
+- Power: internal battery removal was reported on 2026-12-09. The first startup attempt with the charger connected lit the keyboard but showed no image on the built-in display. AC-only operation and recovery remain unverified; see [dated history](../history/acer-linux-installation.md#2026-12-09--battery-removal-and-black-screen).
 - Tailscale: 2026-11-28 operator output shows this Linux device joined to the tailnet with a directly active Windows peer; the operator reports inbound SSH over its Tailscale address and outbound lab access after enabling advertised-route acceptance. A temporary TigerVNC/`x11vnc` session allowed control of the Acer's physical desktop from the personal laptop, then was stopped with Ctrl+C. Persistent screen access, route details, and destination coverage remain unverified. Private addresses and account identity are intentionally omitted.
 - Reported on 2026-11-26: the Windows C: volume had approximately 2 GB free, and selected files from C: and D: had been copied to the NAS. On 2026-11-27, opening important NAS files and retrieving an independent second copy were reported passed. Current drive health and complete category/copy coverage remain `UNKNOWN`.
 - Reported switch connection: port 3 of the [TP-Link managed switch](../network/topology.md#tp-link-tl-sg108pe-managed-switch); current VLAN/PVID and cable trace are unverified.

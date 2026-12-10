@@ -11,7 +11,7 @@ This is a progress checklist, not an instruction manual. Each plan title links t
 - [x] Install Xubuntu on the Acer SSD (reported successful 2026-11-28). [Installation history](docs/history/acer-linux-installation.md)
 - [ ] Verify the installed release and disk layout; update and harden Xubuntu, then validate local desktop, Minecraft Java, storage, and NVIDIA driver behavior.
 - [x] Test private control of the Acer's physical desktop from the personal laptop through Tailscale (reported 2026-11-28). [Installation history](docs/history/acer-linux-installation.md)
-- [ ] Establish persistent remote access to the Acer through an approved Lab subnet route and verify reboot, screen lock, and power recovery; then remove its temporary direct tailnet membership. Validate AC-only operation and cooling after the planned battery removal.
+- [ ] Diagnose the blank display on the first AC-only startup after reported battery removal on 2026-12-09; then validate AC-only operation, cooling, and power recovery. Establish persistent remote access through an approved Lab subnet route before removing temporary direct tailnet membership.
 - [ ] Confirm the memory module before purchase and upgrade to at least 16 GB for the first AI implementation phase.
 - [ ] After the planned RAM upgrade, deploy and benchmark the local AI runtime, private interface, thermals, and concurrent use before accepting continuous operation.
 
