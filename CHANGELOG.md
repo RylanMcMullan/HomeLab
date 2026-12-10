@@ -4,6 +4,12 @@ This changelog records significant infrastructure changes only. Documentation-on
 
 ## Unreleased
 
+### 2026-12-10 — Acer RustDesk screen control (reported)
+
+- What changed: RustDesk 1.5.5 was installed on the Acer Nitro 5, and the operator reported working remote screen control.
+- Scope / affected systems: Acer desktop administration. The Windows client on the HomeLab LAN used the Acer's RustDesk ID. The package install enabled a systemd service; its activity after reboot and the connection transport remain unverified. [Current configuration](docs/services/rustdesk.md).
+- Verification: operator-provided `apt` output and reported successful session. [Dated history](docs/history/acer-linux-installation.md#2026-12-10--rustdesk-remote-screen-test) retains the evidence and remaining checks.
+
 ### 2026-12-09 — Acer battery removed; AC-only boot unverified (reported)
 
 - What changed: the internal Acer Nitro 5 battery was reported removed for planned desktop-style operation.

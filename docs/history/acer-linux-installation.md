@@ -38,3 +38,20 @@ The former Windows baseline is preserved in [Acer pre-install history](acer-prei
 - **Operator report:** The original 8 GB RAM module worked, but one memory slot did not work during the attempted upgrade. The laptop remains at 8 GB, and the extra module is being returned. The specific slot, test sequence, and cause of the failure were not provided; the slot has not been independently diagnosed.
 - **Operator report:** The battery is installed again and will remain in the laptop for now. This supersedes the earlier battery-removal state; it does not establish whether the blank display cleared or whether the laptop completed a successful boot.
 - **Plan change:** Further RAM and battery-removal upgrades are deferred. No AI runtime deployment or 24/7 power/cooling validation is inferred.
+
+## 2026-12-09 — Memory-slot isolation and wired addressing
+
+- **Operator report:** Either 8 GB SK hynix module boots in the upper memory slot, while neither boots in the lower slot. The lower slot or its board path is therefore suspected; no component-level fault is verified. The Acer is now running with the original 8 GB module, battery installed, and bottom case sealed. The operator also reported a successful open-case boot, so the earlier suspected cover-interlock explanation does not fit that test.
+- **Operator report:** The Acer is connected to managed-switch port 3 and reports a link-local IPv4 address on Ethernet rather than an address on the expected Lab subnet. The operator ran `sudo tailscale down` and reported that `tailscale status` confirmed it was down. Local SSH and screen access through the Lab network have not yet been verified. DHCP, VLAN/PVID, cable/uplink path, and NetworkManager profile settings remain uninspected.
+
+## 2026-12-09 — Ethernet addressing correction
+
+- **Operator report:** The Ethernet interface had been configured for local-only addressing. The operator changed it to DHCP and reported resolving the connection issue. The user privilege to connect to wireless and Ethernet networks was also enabled, but whether that affected the outcome is unknown.
+- **Later operator report:** The Acer received a Lab-subnet DHCP address. The exact address is kept out of this public repository.
+- **Still unverified:** Gateway, local SSH and screen access, and remote access through the Lab subnet route. No switch-port or VLAN fault is established by the earlier link-local address.
+
+## 2026-12-10 — RustDesk remote screen test
+
+- **Operator-provided command output:** `apt` installed RustDesk 1.5.5 from a local Debian package and enabled `rustdesk.service` through a systemd symlink. The initial unsupported-file error was followed by a successful install. The `_apt` unsandboxed-download notice concerned access to that local package file; the installation completed.
+- **Operator report:** RustDesk screen control of the Acer works well. The personal Windows laptop was on the HomeLab LAN, and the operator entered the Acer's RustDesk ID rather than a LAN address. This supersedes the earlier unverified-screen-access status; direct-versus-relay transport was not established.
+- **Still unverified:** Reconnect after reboot, login, lock, or display-off; service activity at startup; local SSH through the Lab address; and access through the planned Lab subnet route. The Acer's direct tailnet membership should remain until the alternate route and recovery path are validated.

@@ -38,7 +38,7 @@ No router VM, new inter-VLAN firewall, or general routed VLAN segmentation is de
 | --- | --- | --- |
 | 1 | Archer LAN uplink | Earlier report; 2026-10-06 operator report places all four devices on ports 1–4, but cable trace unverified |
 | 2 | HP EliteDesk 800 G5 Mini | Operator-reported final placement on 2026-10-06; HP command check verified 1,000 Mb/s before and after a controlled reboot |
-| 3 | Acer Nitro 5 AN515-54 | Inferred from the prior port map and final four-device report; current cable trace unverified |
+| 3 | Acer Nitro 5 AN515-54 | Operator-reported connection, link activity, and Lab-subnet DHCP address on 2026-12-09; VLAN/PVID and uplink path unverified. |
 | 4 | Raspberry Pi 5 | Earlier report; current cable trace unverified |
 | 5 | UGREEN NASync DXP2800, tentative | Operator thinks it is here as of 2026-11-23; cable trace unconfirmed and connection may move |
 | 6–8 | `UNKNOWN` | Previously reported empty; current state unverified |
