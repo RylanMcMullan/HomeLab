@@ -9,7 +9,7 @@ This is a progress checklist, not an instruction manual. Each plan title links t
 - [x] Inventory Acer hardware and the pre-install Windows baseline. [Acer history](docs/history/acer-preinstall.md)
 - [ ] Review what was preserved from both former Windows drives, especially browser and email data; NAS retrieval and an independent-copy retrieval were reported passed on 2026-11-27, but full coverage was not confirmed before installation.
 - [x] Install Xubuntu on the Acer SSD (reported successful 2026-11-28). [Installation history](docs/history/acer-linux-installation.md)
-- [ ] Verify the installed release and disk layout; update and harden Xubuntu, then validate local desktop, Minecraft Java, storage, and NVIDIA driver behavior.
+- [ ] Verify the installed release and disk layout; update and harden Xubuntu, then validate the local desktop, Minecraft Java, storage, and NVIDIA driver behavior. Check that the [touchpad recovery](docs/history/incidents/2026-12-10-acer-touchpad.md) persists after a cold reboot.
 - [x] Test private control of the Acer's physical desktop from the personal laptop through Tailscale (reported 2026-11-28). [Installation history](docs/history/acer-linux-installation.md)
 - [ ] Verify local SSH to the Acer's reported Lab-subnet DHCP address and identify whether RustDesk ID sessions use direct or relayed transport. Test persistence and access through an approved Lab subnet route before removing temporary direct tailnet membership. [RustDesk configuration](docs/services/rustdesk.md)
 - [ ] Later: customize RustDesk's running-window and tray icons on Acer Xubuntu after the remote-access recovery path is verified.

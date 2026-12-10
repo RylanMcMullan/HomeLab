@@ -55,3 +55,16 @@ The former Windows baseline is preserved in [Acer pre-install history](acer-prei
 - **Operator-provided command output:** `apt` installed RustDesk 1.5.5 from a local Debian package and enabled `rustdesk.service` through a systemd symlink. The initial unsupported-file error was followed by a successful install. The `_apt` unsandboxed-download notice concerned access to that local package file; the installation completed.
 - **Operator report:** RustDesk screen control of the Acer works well. The personal Windows laptop was on the HomeLab LAN, and the operator entered the Acer's RustDesk ID rather than a LAN address. This supersedes the earlier unverified-screen-access status; direct-versus-relay transport was not established.
 - **Still unverified:** Reconnect after reboot, login, lock, or display-off; service activity at startup; local SSH through the Lab address; and access through the planned Lab subnet route. The Acer's direct tailnet membership should remain until the alternate route and recovery path are validated.
+
+## 2026-12-10 — Touchpad detection and input failure
+
+- **Operator report:** The built-in touchpad stopped responding physically before RustDesk was enabled. An external USB mouse works. Pressing Fn+F7 did not restore the touchpad. The operator found no touchpad option in firmware setup, including after trying Ctrl+S, and reported that Function key behavior was set to Function Key. No firmware change was reported.
+- **Earlier boot, operator-provided output:** XInput and the kernel input-device listing did not show the touchpad. The kernel reported that `i2c_hid_acpi` failed to fetch the ELAN touchpad's HID descriptor with error `-121`. This establishes a device-initialization failure for that boot, not its cause.
+- **Later boot, operator-provided output:** The kernel created ELAN Mouse and Touchpad input devices and attached `hid-multitouch`. XInput listed both devices. Xfce Mouse and Touchpad showed the touchpad enabled; XInput reported `Device Enabled: 1` and `Disable While Typing Enabled: 0`. Turning off the disable-while-typing setting did not restore physical input. `xinput test` on the ELAN Touchpad produced no events while the operator touched it.
+- **Status:** Open. The touchpad's detection differed between boots, and physical input was still absent when it was detected. The root cause is `UNKNOWN`; no repair is verified. A physical-input test with the remote session disconnected, a test of the ELAN Mouse interface, and a repeat cold-start comparison have not been reported. See the [incident summary](incidents/2026-12-10-acer-touchpad.md).
+
+## 2026-12-10 — Touchpad function restored
+
+- **Operator report:** The operator stopped RustDesk, pressed Fn+F7, and the built-in touchpad began working. The touchpad continued working after RustDesk was restarted.
+- **Interpretation:** This demonstrates physical touchpad function in the current session, including while RustDesk runs. It does not isolate whether Fn+F7, restarting RustDesk, or another state change restored input. The earlier boot-time HID descriptor failure and absence of input events remain historical observations.
+- **Remaining:** Persistence after a cold reboot and the cause of the intermittent detection/failure are `UNKNOWN`. No further repair is reported.

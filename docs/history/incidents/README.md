@@ -5,3 +5,4 @@ One public-safe page per individual issue. Use the [incident template](../../ref
 | First observed | Issue | Current outcome |
 | --- | --- | --- |
 | 2026-10-01 | [HP Ethernet link and NIC hangs](2026-10-06-hp-ethernet-link.md) | 100 Mb/s negotiation resolved on 2026-10-06; prior NIC hangs remain under observation |
+| 2026-12-10 | [Acer touchpad input failure](2026-12-10-acer-touchpad.md) | Working after Fn+F7 while RustDesk was stopped and still working after restart; cause and reboot persistence unknown |
