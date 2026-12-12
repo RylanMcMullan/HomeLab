@@ -13,6 +13,7 @@ Individual problems have a concise [incident history index](incidents/README.md)
 | Portfolio VM installation and rollback | [Portfolio VM installation attempt](portfolio-vm-installation-attempt.md) |
 | Acer pre-install observations | [Acer pre-install](acer-preinstall.md) |
 | Acer Linux installation | [Acer Linux installation](acer-linux-installation.md) |
+| Acer desktop-control tests and Webster VM rollout | [Acer X11 computer use](acer-x11-computer-use-evaluation.md) |
 | NAS hardware installation | [NAS installation](nas-installation.md) |
 | UPS sizing, candidates, and selection | [UPS evaluation](ups-evaluation.md) |
 

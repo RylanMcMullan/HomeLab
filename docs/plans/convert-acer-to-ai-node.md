@@ -154,3 +154,32 @@ If the installer fails before a disk change, leave the internal disks untouched 
 ## Desktop automation evaluation
 
 The official Linux ChatGPT app is installed, and direct Dot terminal and repository access has been verified. The standalone X11 adapter passed a follow-up screenshot, click, and text test in a disposable Xfce display with temporary compatibility helpers. Targeted input and window capture were then verified on a dedicated non-admin physical desktop without RustDesk. The operator account has a separate attended launcher that is off by default. Live browser-window capture was verified after operator enablement, and window-only region capture was verified in both sessions. Reboot recovery remains open. Codex tool UI registration was not configured. See the [test record](../history/acer-x11-computer-use-evaluation.md) for the evidence and deployment gates.
+
+## Unattended Webster VM migration
+
+**Status:** Guest and desktop deployed and tested on 2026-12-11. Routine work with the physical host awake and locked is verified. **ChatGPT reconnect after reboot is not fully unattended**: the operator still unlocks the encrypted guest keyring. The former physical account and old VNC components remain in place. The [host record](../hosts/acer-nitro-5.md#webster-desktop-vm) owns current configuration and the [dated test record](../history/acer-x11-computer-use-evaluation.md#2026-12-11--webster-vm-rollout) owns implementation evidence.
+
+### Operator access and reboot recovery
+
+1. Reach the physical Acer with RustDesk or its local console and sign into the operator's desktop. Open **Webster VM**, or select the guest in Virtual Machine Manager's local system QEMU connection. Follow any normal desktop trust prompt only after verifying that the launcher opens the expected local console. Closing the viewer does not shut down the guest.
+2. After an Acer reboot, allow the guest and Xfce to start automatically. If ChatGPT is offline and the guest prompts to unlock its login keyring, the operator enters the **guest** keyring password directly in that prompt, not the physical account password. Verify that the guest appears as a distinct connected device and that capture and input work. If the VM is not running, diagnose libvirt before opening the viewer; distinguish host boot, guest boot, and desktop-app authentication.
+3. Keep the Acer awake for unattended tasks. The operator may lock the physical screen and leave its screensaver on. The guest is configured for continuous desktop work, separately from the host's lock policy. Keep the control adapter's session and lock checks in place. Actual display-off without suspend and long idle recovery are still to be verified under the intended AC and lid settings.
+
+### Remaining verification
+
+- Evaluate a protected startup method for the guest keyring, beginning with read-only inspection of the Acer's physical TPM and encrypted storage. Do not write the keyring password to a script or make the keyring passwordless. If a protected design is approved and implemented, run a cold boot test with no host login, viewer, or guest input; verify reconnect, screenshot, and a disposable input test. Keep the manual unlock path as fallback.
+- Verify guest egress against the lab's approved access policy; do not treat NAT as outbound isolation. Verify the local console has no LAN listener. Preserve RustDesk and existing host routes; obtain approval before any network changes.
+- Measure host and guest memory pressure while Firefox and ChatGPT run and the viewer is open. Check whether the host stays awake on AC while the physical display is blank and whether guest interaction leaves the locked host unaffected. Do not decide on a RAM purchase or local GPU inference from one idle snapshot. The HDD, physical drivers, disk/key management, and local inference remain separate work.
+
+### Rollback and cleanup
+
+Retain the old physical Webster account until the operator approves cutover cleanup and any remaining local work has been reviewed and backed up. If the guest stops being usable, the operator can disable guest autostart and return to the original account without changing the physical desktop's lock or RustDesk. Audit the unused `x11vnc` package, launchers and user configuration before removal; test the VM console, guest controls and RustDesk afterwards. In a separate approved step, retire the old device connection and host account. Do not uninstall the system-wide ChatGPT app just to remove one account.
+
+### References
+
+- [Ubuntu: libvirt and KVM](https://ubuntu.com/server/docs/how-to/virtualisation/libvirt/)
+- [libvirt: local guest console options](https://libvirt.org/formatdomain.html#graphical-framebuffers)
+- [libvirt: NAT and firewall behavior](https://libvirt.org/firewall.html)
+- [libvirt: guest autostart](https://www.libvirt.org/manpages/virsh.html#autostart)
+- [GNOME Keyring: login unlocking](https://wiki.gnome.org/Projects/GnomeKeyring/Pam)
+- [Architecture decision](../decisions/0007-separate-webster-acer-vm.md)

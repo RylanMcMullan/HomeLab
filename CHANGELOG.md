@@ -4,6 +4,11 @@ This changelog records significant infrastructure changes only. Documentation-on
 
 ## Unreleased
 
+### 2026-12-11 - Webster desktop VM on the Acer
+
+- What changed: Installed a separate Xubuntu Minimal guest on the Acer's SSD with KVM/libvirt. Restored Webster's desktop appearance and guarded X11 controls, and configured guest and desktop startup. The operator's physical desktop and RustDesk path remain separate.
+- Verification: Physical reboot started the guest and its desktop automatically. ChatGPT reconnected only after the operator unlocked the guest keyring. Browser use and window capture worked with the host awake and locked. See the [dated rollout](docs/history/acer-x11-computer-use-evaluation.md#2026-12-11--webster-vm-rollout) and [remaining checks](docs/plans/convert-acer-to-ai-node.md#unattended-webster-vm-migration).
+
 ### 2026-12-10 — Acer RustDesk screen control (reported)
 
 - What changed: RustDesk 1.5.5 was installed on the Acer Nitro 5, and the operator reported working remote screen control.

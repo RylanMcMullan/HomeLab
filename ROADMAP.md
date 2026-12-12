@@ -13,7 +13,9 @@ This is a progress checklist, not an instruction manual. Each plan title links t
 - [x] Test private control of the Acer's physical desktop from the personal laptop through Tailscale (reported 2026-11-28). [Installation history](docs/history/acer-linux-installation.md)
 - [ ] Verify local SSH to the Acer's reported Lab-subnet DHCP address and identify whether RustDesk ID sessions use direct or relayed transport. Test persistence and access through an approved Lab subnet route before removing temporary direct tailnet membership. [RustDesk configuration](docs/services/rustdesk.md)
 - [x] Verify targeted Xfce desktop control in a dedicated non-admin session without RustDesk. [Test record](docs/history/acer-x11-computer-use-evaluation.md)
-- [ ] Verify desktop reconnection after switch, lock, and reboot before relying on unattended operation.
+- [x] Deploy the Webster desktop VM on the Acer SSD. Verify VM and desktop startup after host reboot and guest browser control with the host awake and locked. [Rollout evidence](docs/history/acer-x11-computer-use-evaluation.md#2026-12-11--webster-vm-rollout)
+- [ ] Resolve the guest keyring prompt with a protected boot method; retest ChatGPT reconnection before any host login or VM console interaction. [Migration plan](docs/plans/convert-acer-to-ai-node.md#unattended-webster-vm-migration)
+- [ ] Review guest network access, host display-off and suspend behavior, and host/guest memory pressure during normal use. After operator approval, retire the old physical Webster account and unused VNC components. [Migration plan](docs/plans/convert-acer-to-ai-node.md#unattended-webster-vm-migration)
 - [ ] Later: customize RustDesk's running-window and tray icons on Acer Xubuntu after the remote-access recovery path is verified.
 - [ ] Validate cooling and power recovery; defer AC-only conversion. The Acer is reported booted again with the battery installed and one 8 GB module.
 - [ ] Reassess the lower memory slot before another RAM upgrade; either 8 GB module boots in the upper slot, while neither boots in the lower slot (reported 2026-12-09). Retain one 8 GB module for now; the extra module is being returned.

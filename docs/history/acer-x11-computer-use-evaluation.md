@@ -58,3 +58,23 @@ The operator has a separate user-local launcher. Run `webcontrol enable` from th
 Both launchers accept a window ID and window-relative `x y width height` for a rectangular snip. The capture reads the selected window's compositor surface, not the visible desktop. The rectangle must fit inside the window. Region captures do not retain a full-window or desktop image. Testing verified that an overlapping window does not appear in a snip and that a locked Webster desktop refuses capture. A nonblank 460 × 200 Mousepad snip passed on the unlocked Webster desktop. The operator launcher rejected capture while disabled. With the operator’s explicit enablement, the live test opened and focused a new Firefox window and produced a verified 1000 × 430 region PNG of a local test page. It used neither sudo nor RustDesk. A window without an existing composited surface was temporarily redirected on that window alone, then restored; no display-wide capture was used.
 
 One simulated keypress reset X11's display idle timer. The requested physical-screen sleep policy was not applied; a separate virtual display remains the next option for independent GUI activity.
+
+## 2026-12-11 — Webster VM rollout
+
+### Implementation
+
+- The preflight verified VT-x, KVM, an Ubuntu 26.04.1 LTS base on the Acer, and approximately 88 GiB available on the SSD before staging the installer. The secondary HDD's NTFS partition was unmounted and left untouched. A low-load snapshot showed 7.6 GiB usable host RAM and some occupied swap; it did not measure active swapping or establish sustained performance.
+- The operator installed Ubuntu's QEMU/libvirt and Virtual Machine Manager packages (`qemu-system-x86`, `libvirt-daemon-system`, `virt-manager`). The Xubuntu Minimal 26.04.1 installer matched the published SHA-256. The initial guest had no network adapter; the installer targeted only the new VirtIO virtual disk. After installation, the operator confirmed libvirt NAT and attached a VirtIO adapter for guest connectivity. The console used SPICE without a network listener, clipboard sharing, or file transfer.
+- The operator created separate guest admin and non-admin accounts and signed into the guest ChatGPT app separately. A checksum-matched migration archive supplied the wallpaper, launchers, theme and user-local control files; browser profiles, tokens, keyrings, passwords and device registration were not transferred. The guest screenshot path was adapted for Xfce while keeping capture limited to the selected window and preserving the existing session and focus checks. The guest uses its own clean HomeLab reference clone.
+- The operator enabled the guest's libvirt autostart. Guest LightDM auto-login is limited to the non-admin desktop, and an Xfce autostart entry starts ChatGPT in that session. The physical desktop's login and attended-control policy were not changed.
+
+### Verification and limits
+
+| Check | Observed result |
+| --- | --- |
+| Physical Acer reboot | Host journal showed QEMU started at boot before the VM viewer opened, and the guest obtained a DHCP lease. The guest showed a new boot time and an active non-admin X11 session. |
+| ChatGPT reconnect | The guest desktop appeared automatically, but the device connection remained offline at the encrypted login keyring prompt. The connection returned after the operator unlocked the guest keyring. A region screenshot and typed input against a disposable window passed after reconnect. |
+| Physical desktop locked | At the operator's request, Firefox opened a built-in test page in the guest and a browser-window capture succeeded while the Acer was awake and locked. In a follow-up, a disposable guest terminal received a typed test line and was captured while the operator reported the host screensaver was active. Host suspend interrupted the guest connection. Display blanking without suspend and long idle periods were not separately tested. |
+| Local notifications | Xfce ChatGPT pop-ups were muted in the operator and guest sessions, and the app's local notification sound was set to None on both. The operator still reported hearing a chime; its source remains unverified, and audio troubleshooting was deferred. |
+
+The existing physical Webster account is still available for recovery. Inventory found an installed but inactive `x11vnc` package and no installed TigerVNC package on the Acer; nothing was removed. See [the rollout plan](../plans/convert-acer-to-ai-node.md#unattended-webster-vm-migration) for gates before account retirement, VNC cleanup, and hardware-bound startup.
