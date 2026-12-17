@@ -17,6 +17,14 @@ The APC provides six battery-backed outlets in the smaller enclosure. Accept the
 
 The NAS provides the preferred power-management role when it is up. The HP-independent management and recovery path in [decision 0005](0005-independent-management-recovery.md) still applies. Home Assistant depends on the HP and comes online after the host starts.
 
+## Later proposal — 2026-12-16
+
+The operator proposed the spare Raspberry Pi 4B as the USB-connected NUT server and recovery coordinator. Unlike a controller that shuts itself down after the clients, this Pi would remain running after the Proxmox host, Acer, and NAS stop and after the Minecraft service on the Pi 5 stops. If utility returns before UPS output is lost, it could observe the return and send Wake-on-LAN to tested hosts. If UPS output is lost, it would boot when power returns and then send wake packets after verifying fresh utility and LAN status. Whether the selected UPS, Pi storage, and software can support this safely and reliably remains untested. The proposed sequence and gates are in [Configure UPS Protection](../plans/configure-ups-protection.md); this later proposal does not change the accepted 2026-12-02 choice until validated.
+
+The operator further proposed leaving the Minecraft Pi 5 powered after stopping its Minecraft service and confirming a completed world save. Like the Pi 4B, it would then lose power only if UPS output stops. This would allow in-place recovery from a shorter outage, but it leaves the Pi 5 operating system and USB SSD exposed to abrupt power loss. Filesystem resilience, backup/restore, restart behavior, and actual service shutdown timing remain acceptance gates.
+
+In a further discussion on 2026-12-16, the operator identified the Pi 5 external power-button connector as a candidate for remote restart after a clean OS shutdown. This could avoid intentional abrupt cutoff of the Pi 5 SSD while allowing recovery when UPS outlets remain powered. The Pi 4B would still need storage protection and a verified boot after its own abrupt power loss. The unattended summer 2027 recovery path remains conditional on tests, including independent network access and a local fallback.
+
 ## Related documentation
 
 - [Configure UPS Protection](../plans/configure-ups-protection.md) for commissioning, acceptance, fallback, and rollback.

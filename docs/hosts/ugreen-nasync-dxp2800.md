@@ -10,3 +10,5 @@
 | CPU, memory, network port | Manufacturer specifications and purchase assessment are in the [NAS plan](../plans/establish-nas-storage.md); installed memory and negotiated network speed are `UNKNOWN` |
 
 The NAS is thought to be connected to port 5 of the [TP-Link switch](../network/topology.md#tp-link-tl-sg108pe-managed-switch), but that assignment is unconfirmed and may change. Its current IP, hostname, firmware version, volume layout, filesystem, application location, and data protection state are `UNKNOWN`. No service is documented as deployed on this NAS yet.
+
+Wake-on-LAN and power-on when AC is supplied were reported enabled on 2026-12-16. Wake behavior and startup after an actual AC interruption remain unverified. See [Configure UPS Protection](../plans/configure-ups-protection.md#configure-and-validate-utility-return-startup).
