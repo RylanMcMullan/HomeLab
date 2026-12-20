@@ -18,6 +18,40 @@ Collect privately from the Raspberry Pi and service configuration; publish only 
 
 The external USB SSD currently holds the Pi OS and server environment. Available space is a candidate for interim backups only after capacity, separation from live world files, retention, and restore are verified. A same-device copy may help recover from a bad update or accidental deletion but cannot survive SSD failure; an independent copy is required for durable recovery.
 
+## First operator session: read-only baseline
+
+Connect to the Pi through the established private admin path. Confirm the Pi and the checkout are distinct: the Windows repository is for code and documentation; run the checks below only on the Pi. Keep output private, especially effective unit configuration, logs, and anything that could expose an environment value or player data.
+
+```bash
+uname -r
+findmnt --target /opt/minecraft
+df -h -- /opt/minecraft
+lsblk -o NAME,SIZE,FSTYPE,MOUNTPOINTS
+java -version
+systemctl show minecraft.service playit.service \
+  -p LoadState -p ActiveState -p UnitFileState -p FragmentPath -p DropInPaths
+systemctl show minecraft.service -p User -p Group -p WorkingDirectory -p MainPID
+systemctl list-timers --all
+sudo journalctl -u minecraft.service -u playit.service -n 50 --no-pager
+sudo stat -c '%A %U:%G %n' /opt/minecraft /opt/minecraft/start.sh /opt/minecraft/paper.jar
+```
+
+If a unit is absent or stopped, inspect the actual supervisor or operator-run session rather than enabling a presumed unit. Review launch flags, the effective stop signal and timeout, the current game connector, the active world, settings and plugin data, and any other scheduler privately. Compare with the [setup record](../history/minecraft-java.md). Reconcile the findings before using names or paths in automation.
+
+## First verified backup and restore
+
+1. **Agree on a downtime window and verify storage.** Confirm space for a backup and separate restore copy, capture the effective server launcher and relevant non-secret config, and verify the independent destination is mounted and writable. Keep any live credentials out of the backup design or cover them separately with an approved recovery method.
+2. **Make a cold backup.** Ask players to exit, use the verified clean save/stop procedure, and confirm the server process has exited after the final world save. Include every active world/dimension plus settings, access-list files, plugin state, and the exact versions or binaries needed for rollback. Preserve necessary ownership/modes. Write to a temporary archive outside the live tree, check its contents, compute a checksum, then publish the completed archive atomically. Restart through the existing supervisor and verify private access and public gameplay; do not change the tunnel.
+3. **Prove recoverability before scheduling.** Copy the archive to verified storage on a separate device and compare checksums. Restore to an isolated clean directory under the proper service identity, never over production. Use a separate test listener bound privately or an isolated test machine with no Playit mapping. Check a known landmark and representative inventory/dimensions, note elapsed time and the date, and retain the last known-good archive if a step fails.
+
+### Automation handoff
+
+Use the existing supervisor and a separate, narrowly scoped backup job (a systemd timer is a candidate). Make overlapping runs impossible; validate the filesystem/mount and free space before writing; treat save/stop, archive, transfer, verification, and restart failures separately. Alert on a failed or stale run and never prune the last known-good copy after a failure or prune before validating the new independent copy. Establish restore cadence and retention after measuring real archive size and change rate. Adopt online backups only after the save/flush/resume behavior for the exact stack has been tested and the job can safely resume saving after a failure. Do not expose remote admin ports for a backup or add a second supervisor.
+
+### Dashboard decision
+
+Start with a private status link and monitoring if the need is simply reachability and last successful backup. A management panel is a separate decision: approve its host and permissions, back up and verify restore first, and test a migration with a rollback to the existing supervisor. Only one component should own the live Minecraft process. Keep the panel private and authenticated, and verify it is not reachable through the public game route.
+
 ## Easier administration
 
 [Crafty Controller](https://docs.craftycontrol.com/) is a Minecraft-focused web-panel candidate with server import, console, file/server configuration, and role controls. Inventory the existing start method and make a restorable backup before choosing installation or migration; verify compatibility with the exact server distribution. Keep the panel on a private Lab/Tailscale path with its own authentication and narrowly scoped Pi access. Homepage can link to it and Uptime Kuma can monitor it, but neither replaces server management. Panel placement, authentication, and rollback remain `TODO`.

@@ -16,5 +16,6 @@ Individual problems have a concise [incident history index](incidents/README.md)
 | Acer desktop-control tests and Webster VM rollout | [Acer X11 computer use](acer-x11-computer-use-evaluation.md) |
 | NAS hardware installation | [NAS installation](nas-installation.md) |
 | UPS sizing, candidates, and selection | [UPS evaluation](ups-evaluation.md) |
+| Minecraft Java setup and world migration | [Minecraft Java server](minecraft-java.md) |
 
 Do not replace a dated fact with a later state. Add a new dated entry and update the current record. Propose a correction to historical factual content before changing it.

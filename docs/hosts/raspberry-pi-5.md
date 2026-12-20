@@ -8,7 +8,7 @@
 - 8 GB RAM.
 - External fanxiang S101 128GB SSD 2.5" SATA attached via USB 3.0 is used for the operating system and server environment.
 - Connector: StarTech SATA to USB Adapter, USB 5Gbps, 2.5in SATA III (USB3S2SAT3CB)
-- Exact SSD filesystem, and health: `UNKNOWN`.
+- Setup output on 2026-09-02 showed ext4 for root and vfat for boot on the SSD; current partition layout and SSD health are `UNKNOWN`. See [Minecraft setup history](../history/minecraft-java.md).
 
 ## Software and workloads
 
