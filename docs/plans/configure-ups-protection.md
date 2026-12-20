@@ -1,6 +1,6 @@
 # Configure UPS Protection
 
-**Status:** Planned. The operator reported keeping the **APC Back-UPS BVK950M2** order and canceling the Vertiv order on 2026-12-02. APC delivery, installation, runtime, and compatibility tests are pending. [Selection and sizing history](../history/ups-evaluation.md)
+**Status:** Planned. The operator reported keeping the **APC Back-UPS BVK950M2** order and canceling the Vertiv order on 2026-12-02. Delivery was reported on 2026-12-20. Installation follows the initial Minecraft administration and backup work; runtime and compatibility tests remain pending. [Selection and sizing history](../history/ups-evaluation.md)
 
 Protect the rack through utility interruptions and complete orderly shutdown within **three minutes of utility loss** under the heaviest intended concurrent workload, with verified battery reserve. Use the NAS as the USB-connected UPS controller if it passes the checks below. Restore services in dependency order after utility and the LAN are stable. [Decision 0006](../decisions/0006-nas-led-ups-protection.md)
 
@@ -30,6 +30,12 @@ Protect the rack through utility interruptions and complete orderly shutdown wit
 2. From an authorized client on the battery-backed LAN, use `upsc -l <NAS_HOST>` to discover the name and `upsc <UPS_NAME>@<NAS_HOST>` to read the variables, substituting the actual values without angle brackets. The default NUT port is TCP 3493. Verify fresh `ups.status` flags at the NAS and across the LAN during `OL` → `OB` → `OL` (utility → battery → utility). Record USB IDs and NUT/UGOS versions privately. Exact BVK950M2 recognition, exposed fields, and access from generic NUT clients remain `TODO`. [NUT read-only client](https://networkupstools.org/docs/man/upsc.html)
 3. Record available `battery.charge` (%), `battery.runtime` (seconds), `ups.load` (%), and real-power fields if present. Verify units against the [NUT variable definitions](https://networkupstools.org/docs/user-manual.chunked/_variables.html). NUT presents decoded variables. Use the wall meter for direct W and VA when the UPS has no matching fields. Charge and estimated runtime help diagnose outages. A timed load test establishes the safe shutdown budget.
 4. During the read-only test, watch for spurious low-battery or replace-battery flags while utility is stable and after self-test. Upstream NUT lists the BVK series under `usbhid-ups` with a compatibility caveat. The linked report involved a BVK750M2. If the APC shows similar behavior, compare the driver version and reported flags before enabling shutdown or changing driver options. Verify true low-battery behavior separately with a noncritical load. [NUT compatibility list](https://networkupstools.org/stable-hcl.html?model=Back-UPS) · [BVK-series driver change](https://github.com/networkupstools/nut/pull/2944)
+
+## Minecraft soft shutdown
+
+- Prerequisite: complete a verified independent backup and isolated restore, and time a clean manual save and stop using the actual Minecraft supervisor. Verify fresh UPS status across the battery-backed LAN before attaching any action.
+- Dry-run a sustained-on-battery event with logging only. A brief transfer that ends before the agreed timer should not stop the server. When the timer expires on battery, save and stop Minecraft cleanly, confirm the world save and process exit, and stop the dependent game tunnel as planned. If the save or stop fails, alert instead of claiming a clean shutdown. Do not use a forced kill as the normal path.
+- For the initial service-only policy, test return to stable utility power while the Pi stays up; restart the verified game service and tunnel only after storage and networking are ready, then check the world and external join. Record separately whether full Pi shutdown and recovery after loss of UPS output are safe. A clean Minecraft stop alone does not protect the Pi filesystem from power loss.
 
 ## Configure and validate orderly shutdown
 

@@ -96,3 +96,7 @@ One alternative explored using APC for the NAS and shared network and Vertiv for
 ### Validation record to append
 
 The operator will add the first measurement and outage-drill results as a later dated entry. Include meter model, connected devices, Acer battery and switch PoE states, representative and heaviest readings in W/VA, workload and duration, transfer and NUT events, each host's shutdown time, demonstrated battery reserve, and recovery outcomes. Keep raw readings and private configuration in the approved external HomeLab reference directory.
+
+## 2026-12-20 — UPS delivered
+
+Delivery of the selected APC Back-UPS BVK950M2 was reported. It was not yet installed or tested. The operator put installation after initial Minecraft administration improvements and requested a graceful Minecraft save/stop on a sustained UPS battery event. The [UPS plan](../plans/configure-ups-protection.md#minecraft-soft-shutdown) tracks validation.

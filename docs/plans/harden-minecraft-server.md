@@ -1,6 +1,6 @@
 # Harden Minecraft Server
 
-**Status:** Planned after the first Home Assistant and network baseline. The [Minecraft Java server](../services/minecraft-java.md) is already public through playit.gg; this plan does not authorize a new public route.
+**Status:** First in the current work sequence. Inventory the running service, prove an independent backup and isolated restore, then improve performance and routine administration before moving to UPS installation. Network segmentation is separate. The [Minecraft Java server](../services/minecraft-java.md) is already public through playit.gg; this plan does not authorize a new public route.
 
 **Related plans:** [Segment HomeLab Network](segment-homelab-network.md) may affect the Raspberry Pi's placement; [Deploy Management Services](deploy-management-services.md) may later link to or monitor a private web panel; [Establish NAS Storage](establish-nas-storage.md) provides a later backup target.
 

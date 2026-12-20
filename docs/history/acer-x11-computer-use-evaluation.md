@@ -78,3 +78,7 @@ One simulated keypress reset X11's display idle timer. The requested physical-sc
 | Local notifications | Xfce ChatGPT pop-ups were muted in the operator and guest sessions, and the app's local notification sound was set to None on both. The operator still reported hearing a chime; its source remains unverified, and audio troubleshooting was deferred. |
 
 The existing physical Webster account is still available for recovery. Inventory found an installed but inactive `x11vnc` package and no installed TigerVNC package on the Acer; nothing was removed. See [the rollout plan](../plans/convert-acer-to-ai-node.md#unattended-webster-vm-migration) for gates before account retirement, VNC cleanup, and hardware-bound startup.
+
+## 2026-12-20 — RustDesk reboot recovery
+
+The operator reported remotely rebooting the Acer, then reconnecting to its physical desktop after RustDesk started automatically. This was a RustDesk host-access test, not a Webster VM test. The VM startup issue and unattended guest reconnect remained open. AC-loss recovery, direct-versus-relay transport and independent off-site access were not established by this test.

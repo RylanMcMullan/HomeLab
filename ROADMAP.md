@@ -2,24 +2,26 @@
 
 This is a progress checklist, not an instruction manual. Each plan title links to its detailed procedure, dependencies, verification, and rollback. A checked item needs evidence of a completed change or verified state; an unchecked item is not deployed. Current facts are in [Current State](CURRENT_STATE.md), dated results in [history](docs/history/README.md), and significant changes in [CHANGELOG.md](CHANGELOG.md).
 
-## Active
+## Now - Minecraft
 
-### [Convert Acer to AI Node](docs/plans/convert-acer-to-ai-node.md)
+### [Harden Minecraft Server](docs/plans/harden-minecraft-server.md)
 
-- [x] Inventory Acer hardware and the pre-install Windows baseline. [Acer history](docs/history/acer-preinstall.md)
-- [ ] Review what was preserved from both former Windows drives, especially browser and email data; NAS retrieval and an independent-copy retrieval were reported passed on 2026-11-27, but full coverage was not confirmed before installation.
-- [x] Install Xubuntu on the Acer SSD (reported successful 2026-11-28). [Installation history](docs/history/acer-linux-installation.md)
-- [ ] Verify the installed release and disk layout; update and harden Xubuntu, then validate the local desktop, Minecraft Java, storage, and NVIDIA driver behavior. Check that the [touchpad recovery](docs/history/incidents/2026-12-10-acer-touchpad.md) persists after a cold reboot.
-- [x] Test private control of the Acer's physical desktop from the personal laptop through Tailscale (reported 2026-11-28). [Installation history](docs/history/acer-linux-installation.md)
-- [ ] Verify local SSH to the Acer's reported Lab-subnet DHCP address and identify whether RustDesk ID sessions use direct or relayed transport. Test persistence and access through an approved Lab subnet route before removing temporary direct tailnet membership. [RustDesk configuration](docs/services/rustdesk.md)
-- [x] Verify targeted Xfce desktop control in a dedicated non-admin session without RustDesk. [Test record](docs/history/acer-x11-computer-use-evaluation.md)
-- [x] Deploy the Webster desktop VM on the Acer SSD. Verify VM and desktop startup after host reboot and guest browser control with the host awake and locked. [Rollout evidence](docs/history/acer-x11-computer-use-evaluation.md#2026-12-11--webster-vm-rollout)
-- [ ] Resolve the guest keyring prompt with a protected boot method; retest ChatGPT reconnection before any host login or VM console interaction. [Migration plan](docs/plans/convert-acer-to-ai-node.md#unattended-webster-vm-migration)
-- [ ] Review guest network access, host display-off and suspend behavior, and host/guest memory pressure during normal use. After operator approval, retire the old physical Webster account and unused VNC components. [Migration plan](docs/plans/convert-acer-to-ai-node.md#unattended-webster-vm-migration)
-- [ ] Later: customize RustDesk's running-window and tray icons on Acer Xubuntu after the remote-access recovery path is verified.
-- [ ] Validate cooling and power recovery; defer AC-only conversion. The Acer is reported booted again with the battery installed and one 8 GB module.
-- [ ] Reassess the lower memory slot before another RAM upgrade; either 8 GB module boots in the upper slot, while neither boots in the lower slot (reported 2026-12-09). Retain one 8 GB module for now; the extra module is being returned.
-- [ ] Reassess whether a limited local AI trial is viable at 8 GB; if pursued, benchmark the runtime, private interface, thermals, and concurrent use before accepting continuous operation.
+- [ ] Record the Raspberry Pi and Minecraft runtime, exposure, and performance baseline.
+- [ ] Create a consistent backup, verify a copy on independent storage, and prove it with an isolated restore.
+- [ ] After an isolated restore passes, measure performance, improve routine administration, and evaluate private status monitoring or a panel without changing the public game route.
+- [ ] Evaluate a separate game network later with the segmentation plan; it is not a prerequisite for the UPS.
+
+## Next - UPS installation
+
+### [Configure UPS Protection](docs/plans/configure-ups-protection.md)
+
+- [x] Receive the APC Back-UPS BVK950M2 (reported 2026-12-20). [Delivery record](docs/history/ups-evaluation.md#2026-12-20--ups-delivered)
+- [ ] Verify the selected APC BVK950M2 fit, backed feed, measured worst-case load, and battery transfer.
+- [ ] Verify the selected USB/NUT controller and orderly host shutdown timing with reserve.
+- [ ] Test graceful Minecraft save and stop on a sustained battery event, and service recovery after utility returns. Keep Pi OS shutdown a separate decision. [Minecraft shutdown gate](docs/plans/configure-ups-protection.md#minecraft-soft-shutdown)
+- [ ] Verify utility-return startup for each host and the network path. Add Home Assistant alerts after the NUT feed works.
+
+## Active - other work
 
 ### [Onboard Home Assistant](docs/plans/onboard-home-assistant.md)
 
@@ -28,12 +30,6 @@ This is a progress checklist, not an instruction manual. Each plan title links t
 - [ ] Complete the private room-device inventory and Home Assistant backup baseline.
 - [ ] Integrate one Govee plug and one Feit bulb through their verified paths, then extend only successful methods to the remaining selected room devices.
 - [ ] Harden Home Assistant authentication, recovery, and approved remote access.
-
-### [Configure UPS Protection](docs/plans/configure-ups-protection.md)
-
-- [ ] Verify the selected APC BVK950M2 fit, backed feed, measured worst-case load, and battery transfer.
-- [ ] Verify native NAS USB/NUT support and configure orderly host shutdown within three minutes with reserve.
-- [ ] Verify utility-return startup for each host and the network path. Add Home Assistant alerts after the NUT feed works.
 
 ## Planned — next sequence
 
@@ -48,13 +44,6 @@ This is a progress checklist, not an instruction manual. Each plan title links t
 - [ ] Deploy a staged router-VM and one test segment after the initial room-device tests.
 - [ ] Migrate Lab management only after local Proxmox recovery and approved Tailscale administration work.
 - [ ] Enforce and verify the selected inter-segment firewall policy.
-
-### [Harden Minecraft Server](docs/plans/harden-minecraft-server.md)
-
-- [ ] Record the Raspberry Pi and Minecraft runtime, exposure, and performance baseline.
-- [ ] Establish a consistent backup and representative restore using the Pi USB SSD as interim storage, then an independent copy.
-- [ ] Harden the server and adopt a private management panel if the inventoried stack supports a safe migration.
-- [ ] Decide and test any separate game-network placement without losing playit.gg or Tailscale access.
 
 ### [Deploy Management Services](docs/plans/deploy-management-services.md)
 
@@ -115,6 +104,24 @@ This is a progress checklist, not an instruction manual. Each plan title links t
 - [ ] Deploy a scoped private research VM after target, network, logging, and stop controls are approved.
 
 ## Deferred — unscheduled
+
+### [Convert Acer to AI Node](docs/plans/convert-acer-to-ai-node.md)
+
+- [x] Inventory Acer hardware and the pre-install Windows baseline. [Acer history](docs/history/acer-preinstall.md)
+- [ ] Review what was preserved from both former Windows drives, especially browser and email data; NAS retrieval and an independent-copy retrieval were reported passed on 2026-11-27, but full coverage was not confirmed before installation.
+- [x] Install Xubuntu on the Acer SSD (reported successful 2026-11-28). [Installation history](docs/history/acer-linux-installation.md)
+- [ ] Verify the installed release and disk layout; update and harden Xubuntu, then validate the local desktop, Minecraft Java, storage, and NVIDIA driver behavior. Check that the [touchpad recovery](docs/history/incidents/2026-12-10-acer-touchpad.md) persists after a cold reboot.
+- [x] Test private control of the Acer's physical desktop from the personal laptop through Tailscale (reported 2026-11-28). [Installation history](docs/history/acer-linux-installation.md)
+- [ ] Verify local SSH to the Acer's reported Lab-subnet DHCP address and identify whether RustDesk ID sessions use direct or relayed transport. Test persistence and access through an approved Lab subnet route before removing temporary direct tailnet membership. [RustDesk configuration](docs/services/rustdesk.md)
+- [x] Verify targeted Xfce desktop control in a dedicated non-admin session without RustDesk. [Test record](docs/history/acer-x11-computer-use-evaluation.md)
+- [x] Deploy the Webster desktop VM on the Acer SSD. Verify VM and desktop startup after host reboot and guest browser control with the host awake and locked. [Rollout evidence](docs/history/acer-x11-computer-use-evaluation.md#2026-12-11--webster-vm-rollout)
+- [ ] Restore VS Code using the official Ubuntu/Debian package without disabling the sandbox; verify terminal and desktop launch. [Maintenance plan](docs/plans/convert-acer-to-ai-node.md#deferred-desktop-maintenance)
+- [ ] Verify VM autostart separately from desktop startup and ChatGPT device reconnection; restore the failing stage without weakening keyring security. [Migration plan](docs/plans/convert-acer-to-ai-node.md#unattended-webster-vm-migration)
+- [ ] Audit and retire the original TigerVNC/x11vnc setup after confirming local fallback and VM console access. RustDesk reconnect after remote reboot is already reported working; retest it after cleanup. Review and back up remaining local work before separately retiring the old account. [Maintenance plan](docs/plans/convert-acer-to-ai-node.md#deferred-desktop-maintenance)
+- [ ] Review guest network access, display-off versus suspend behavior, and host/guest memory pressure. Verify HDD backup and health before any reformatting or VM move.
+- [ ] Validate cooling and power recovery; defer AC-only conversion. The Acer is reported booted again with the battery installed and one 8 GB module.
+- [ ] Reassess the lower memory slot before another RAM upgrade; either 8 GB module boots in the upper slot, while neither boots in the lower slot (reported 2026-12-09). Retain one 8 GB module for now; the extra module is being returned.
+- [ ] Reassess whether a limited local AI trial is viable at 8 GB; if pursued, benchmark the runtime, private interface, thermals, and concurrent use before accepting continuous operation.
 
 ### [Evaluate Optional Home Assistant Devices](docs/plans/evaluate-optional-home-assistant-devices.md)
 
