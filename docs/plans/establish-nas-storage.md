@@ -33,6 +33,10 @@ These names are illustrative and should be recorded as configured after operator
 
 Storage creation, access changes, and the Acer wipe are operator-run under the [human/agent boundary](../reference/human-agent-operating-boundary.md). A failed or incomplete copy leaves the Acer untouched; correct the source/destination or repeat the copy, then reverify. If a new pool or share was created on the wrong disk, stop before uploading data and review the layout rather than reformatting a populated disk.
 
+### Minecraft backup target
+
+Bring forward the Minecraft portion of the HDD backup share as part of the current Minecraft work. Verify the live NAS configuration and scope a backup writer to Minecraft data only. The [Minecraft plan](harden-minecraft-server.md#first-verified-backup-and-restore) owns archive consistency, checksums, retention, isolated restore and backup automation. Use the NAS for Minecraft archives and large optional data as well; live worlds will remain on the Pi SSD. Record the actual share/volume configuration and permitted access paths after operator verification.
+
 ## Purchased hardware — reported 2026-10-02
 
 Purchase of all three items below was reported on 2026-10-02, but not independently verified. Delivery, physical labels, serials, health, firmware, installation, storage-pool creation, and operation remain unverified. Exact paid totals, promotions, order IDs, and delivery dates are `UNKNOWN`; keep receipts and identifiers outside this public repository.
