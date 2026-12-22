@@ -4,6 +4,11 @@ This changelog records significant infrastructure changes only. Documentation-on
 
 ## Unreleased
 
+### 2026-12-22 — First independent Minecraft backup published
+
+- What changed: created a consistent cold backup of the Raspberry Pi 5 Minecraft server, with archived credential fields cleared, and published the archive and SHA-256 sidecar to the HDD-backed NAS Minecraft backup folder.
+- Verification: operator-provided output confirmed a final world save, service restart, local checksum and expected archive members, matching NAS read-back SHA-256, and final NAS filenames. The subsequent isolated recovery test was reported successful on 2026-12-22. Scheduled backup automation remains pending. [Dated backup history](docs/history/minecraft-java.md#2026-12-22--first-independent-backup-published), [restore history](docs/history/minecraft-java.md#2026-12-22--isolated-restore-reported-successful).
+
 ### 2026-12-11 - Webster desktop VM on the Acer
 
 - What changed: Installed a separate Xubuntu Minimal guest on the Acer's SSD with KVM/libvirt. Restored Webster's desktop appearance and guarded X11 controls, and configured guest and desktop startup. The operator's physical desktop and RustDesk path remain separate.

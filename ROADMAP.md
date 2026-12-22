@@ -6,11 +6,16 @@ This is a progress checklist, not an instruction manual. Each plan title links t
 
 ### [Harden Minecraft Server](docs/plans/harden-minecraft-server.md)
 
-- [ ] Record the Raspberry Pi and Minecraft runtime, exposure, and performance baseline.
-- [ ] Verify the NAS backup destination, create a consistent backup, and prove an isolated restore from the NAS copy.
-- [ ] Trial and select a cost-effective Minecraft panel, then verify browser and CLI administration over Tailscale, including player access lists and Playit controls.
-- [ ] Configure and test update detection, operator approval, player-aware maintenance scheduling, NAS backup rotation, and failure alerts.
-- [ ] Benchmark Paper with 1–5 players, incrementally tune chunk distances and generation, and verify the graceful-stop and recovery interface for the UPS.
+- [x] Record the initial Raspberry Pi and Minecraft runtime/resource baseline. [Inventory history](docs/history/minecraft-java.md#2026-12-20--initial-read-only-baseline)
+- [ ] Verify current public gameplay reachability, effective configuration and representative player-load performance.
+- [x] Verify the NAS backup destination and publish the first consistent, checksum-matched independent backup. [Backup history](docs/history/minecraft-java.md#2026-12-22--first-independent-backup-published)
+- [x] Prove an isolated restore from the NAS copy (reported successful). [Restore history](docs/history/minecraft-java.md#2026-12-22--isolated-restore-reported-successful)
+- [x] Install Crafty Controller and test browser-managed start/stop and client join on a restored copy (reported successful). [Trial history](docs/history/minecraft-java.md#2026-12-22--crafty-trial-preflight)
+- [ ] Determine the desired mods and plugins, test compatible loaders and selected extensions on an isolated instance, and choose the final server platform.
+- [ ] Complete panel acceptance and selection, verify browser and CLI administration over Tailscale, including player access lists and Playit controls, and cut over the production supervisor.
+- [ ] Configure and test automated NAS backup publication, browser and CLI retrieval, isolated restore, retention and failure alerts.
+- [ ] Configure and test update detection, operator approval and player-aware maintenance scheduling.
+- [ ] Benchmark the selected server stack with 1–5 players, test Chunky or compatible pregeneration and progressively tune toward 32 chunks. Verify the graceful-stop and recovery interface for the UPS.
 - [ ] Evaluate a separate game network later with the segmentation plan; it is not a prerequisite for the UPS.
 
 ## Next - UPS installation
@@ -64,7 +69,7 @@ This is a progress checklist, not an instruction manual. Each plan title links t
 
 - [x] Select and purchase the NAS enclosure and initial SSD/HDD (reported 2026-10-02); installation reported 2026-11-23, with on-device checks pending. [NAS installation history](docs/history/nas-installation.md)
 - [ ] Verify installed hardware and UGOS Pro; establish SSD/HDD pools, scoped shares, and separate application/management access as supported by the platform.
-- [ ] Bring forward the dedicated Minecraft backup share and validate Pi access, capacity and restore as part of [Harden Minecraft Server](docs/plans/harden-minecraft-server.md#first-verified-backup-and-restore).
+- [x] Establish the scoped Minecraft backup destination and validate Pi access, capacity and reported isolated restore as part of [Harden Minecraft Server](docs/plans/harden-minecraft-server.md#first-verified-backup-and-restore).
 - [ ] Preserve selected Acer files in the HDD migration share, verify the copy, and retain an independent copy before wiping the laptop.
 - [ ] Establish an independent backup copy and verify a representative restore.
 
